@@ -1,0 +1,11 @@
+digraph ER {
+ graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45, fontname="DejaVu Sans", label="ER-диаграмма — вариант 10", labelloc=t, fontsize=18];
+ node [shape=record, fontname="DejaVu Sans", style=filled, fillcolor="#edf5fa", color="#164b78", fontsize=12];
+ edge [fontname="DejaVu Sans", color="#164b78", dir=both, arrowtail=tee, arrowhead=crow];
+ Company [label="{Company|id : PK\lname : varchar(150)\ldescription : text\l}"];
+ Service [label="{Service|id : PK\lcompany_id : FK\lname : varchar(150)\ldescription : text\l}"];
+ Employee [label="{Employee|id : PK\lcompany_id : FK\lname : varchar(150)\lposition : varchar(150)\l}"];
+ Application [label="{Application|id : PK\lservice_id : FK\lname : varchar(150)\lemail : varchar(254)\lcomment : text\lstatus : varchar(10)\lcreated_at : datetime\l}"];
+ Service -> Application [label=" 1 : N "];
+ Company -> Service [label=" 1 : N "]; Company -> Employee [label=" 1 : N "];
+}

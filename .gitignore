@@ -1,0 +1,51 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# База данных
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+
+# Секретные данные
+.env
+.env.*
+.local-secret-key
+*.pem
+*.key
+
+# Настройки редакторов
+.vscode/
+.idea/
+
+# Временные файлы
+*.tmp
+*.log
+~$*
+.DS_Store
+Thumbs.db
+
+# Отчёты и архивы
+*.docx
+*.pdf
+*.zip
+*.rar
+
+# Дополнительные локальные файлы
+test_query.py
+install_api.py
+
+# Результаты тестирования
+.pytest_cache/
+.coverage
+htmlcov/

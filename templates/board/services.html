@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+<h1>Услуги</h1>
+<p class="lead">Помогаем организовать ежедневную работу вашего офиса.</p>
+{% if services %}
+<div class="search" hidden><label for="service-search">Поиск по услугам</label><input id="service-search" type="search" placeholder="Например, доставка" aria-controls="service-list"><p id="search-status" role="status"></p></div>
+{% endif %}
+<div class="grid" id="service-list">
+    {% for service in services %}
+    <article class="card service"><span class="number" aria-hidden="true">0{{ forloop.counter }}</span><h2>{{ service.name }}</h2><p>{{ service.description }}</p><a class="action" href="{% url 'apply' %}?service={{ service.pk }}">Оставить заявку</a></article>
+    {% empty %}<p>Услуги пока не добавлены.</p>{% endfor %}
+</div>
+{% endblock %}

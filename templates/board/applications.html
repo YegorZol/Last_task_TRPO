@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Управление заявками{% endblock %}
+{% block content %}
+<h1>Управление заявками</h1><p class="lead">Заявки клиентов из базы данных. <a href="{% url 'admin:index' %}">Администрирование</a></p>
+<form method="get" class="filters"><label for="status">Статус</label><select name="status" id="status"><option value="">Все</option>{% for value,label in statuses %}<option value="{{ value }}" {% if selected == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="action">Показать</button></form>
+<p>Найдено: {{ rows|length }}</p>
+<div class="request-list">{% for item in rows %}<article class="card"><div class="request-head"><h2>№{{ item.pk }} — {{ item.service.name }}</h2><span class="number">{{ item.get_status_display }}</span></div><p>{{ item.name }} · {{ item.email }}</p><p>{{ item.created_at|date:'d.m.Y H:i' }}</p><p>{{ item.comment|linebreaksbr }}</p><form method="post" action="{% url 'update_application' item.pk %}" class="filters">{% csrf_token %}<label for="status-{{ item.pk }}">Статус</label><select id="status-{{ item.pk }}" name="status">{% for value,label in statuses %}<option value="{{ value }}" {% if item.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="action" name="action" value="save">Сохранить</button><button class="danger" name="action" value="delete" data-confirm>Удалить</button></form></article>{% empty %}<p>Заявок пока нет.</p>{% endfor %}</div>
+{% endblock %}

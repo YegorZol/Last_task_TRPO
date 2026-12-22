@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Наша команда{% endblock %}
+{% block content %}
+<h1>Наша команда</h1>
+<p class="lead">Люди, которые помогают нашим клиентам каждый день.</p>
+<div class="grid">
+    {% for employee in employees %}
+    <article class="card employee">
+        <div class="photo-slot" aria-hidden="true"></div>
+        <h2>{{ employee.name }}</h2><p>{{ employee.position }}</p>
+    </article>
+    {% empty %}<p>Сотрудники пока не добавлены.</p>{% endfor %}
+</div>
+{% endblock %}

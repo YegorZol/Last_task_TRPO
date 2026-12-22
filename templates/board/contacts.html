@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<h1>Контакты</h1><p class="lead">Как связаться с нашей компанией.</p>
+<div class="grid"><article class="card"><h2>Адрес</h2><p>г. Москва, ул. Примерная, 10</p></article><article class="card"><h2>Электронная почта</h2><p>office@example.com</p></article><article class="card"><h2>График работы</h2><p>Пн–Пт: 09:00–18:00<br>Сб–Вс: выходные</p></article></div>
+<a class="action" href="{% url 'apply' %}">Оставить заявку онлайн</a>
+{% endblock %}

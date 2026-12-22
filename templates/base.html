@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}О компании{% endblock %} — Рога и копыта</title>
+    <link href="{% static 'css/styles.css' %}?v=3" rel="stylesheet"/>
+    <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body>
+    <header class="header"><div class="container navigation">
+        <a class="brand" href="{% url 'index' %}">Рога и копыта<span>Всё для вашего офиса</span></a>
+        <nav aria-label="Главное меню">
+            <a {% if page == 'index' %}aria-current="page"{% endif %} href="{% url 'index' %}">О компании</a>
+            <a {% if page == 'services' %}aria-current="page"{% endif %} href="{% url 'services' %}">Услуги</a>
+            <a {% if page == 'team' %}aria-current="page"{% endif %} href="{% url 'team' %}">Наша команда</a>
+            <a {% if page == 'apply' %}aria-current="page"{% endif %} href="{% url 'apply' %}">Оставить заявку</a>
+            <a {% if page == 'contacts' %}aria-current="page"{% endif %} href="{% url 'contacts' %}">Контакты</a>
+            <a {% if page == 'applications' %}aria-current="page"{% endif %} href="{% url 'applications' %}">Заявки (админ)</a>
+        </nav>
+    </div></header>
+    <main class="container content">{% block content %}{% endblock %}</main>
+    <footer><div class="container">ООО «Рога и копыта» </div></footer>
+</body>
+</html>
