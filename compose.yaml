@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    image: last-task-trpo:local
+    ports:
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - trpo_data:/app/data
+
+volumes:
+  trpo_data:
