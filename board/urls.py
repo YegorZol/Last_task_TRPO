@@ -11,3 +11,5 @@ urlpatterns = [
     path('team/', views.team, name='team'),
     path('api/applications/', views.create_application, name='create_application'),
 ]
+
+# Добавлен новый маршрут

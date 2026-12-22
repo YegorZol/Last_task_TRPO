@@ -97,3 +97,6 @@ def create_application(request):
         }, status=201)
 
     return JsonResponse({'errors': form.errors}, status=400)
+
+# Добавилась новая функцию, которая с помощью декоратора способна принимать запросы
+# Также добавлены новые импорты, которые позволяют работать с форматом json

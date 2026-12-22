@@ -49,3 +49,5 @@ install_api.py
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Исправленный гит игнор
